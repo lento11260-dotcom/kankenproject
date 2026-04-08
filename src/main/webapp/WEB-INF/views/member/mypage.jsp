@@ -16,7 +16,7 @@
 <head>
     <meta charset="UTF-8">
     <title>マイページ - プロフィール管理</title>
-    <link rel="stylesheet" href="css/kanken.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/kanken.css">
     <style>
         .mypage-container { max-width: 700px; margin: 40px auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); padding: 40px; }
         .profile-img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #eee; }
@@ -47,7 +47,7 @@
         <div class="container">
             <div class="nav-wrapper">
                 <ul class="nav-menu">
-                    <li><a href="kanken.jsp" class="nav-link">ホーム</a></li>
+                    <li><a href="${pageContext.request.contextPath}/" class="nav-link">ホーム</a></li>
                     <li><a href="profile.jsp" class="nav-link">プロフィール</a></li>
                     <li><a href="write.jsp" class="nav-link">記事を書く</a></li>
                     <li><a href="contact.jsp" class="nav-link">お問い合わせ</a></li>
@@ -71,7 +71,7 @@
     </nav>
     <div class="mypage-container">
         <h2>マイページ</h2>
-        <a href="notifications.jsp" style="float:right; margin-bottom:10px; font-size:1rem; color:#2563eb; text-decoration:underline;">🔔 알림 확인</a>
+        <a href="notifications.jsp" style="float:right; margin-bottom:10px; font-size:1rem; color:#2563eb; text-decoration:underline;">🔔 お知らせ確認</a>
         <% 
             String profileUpdateMsg = (String) session.getAttribute("profileUpdateMsg");
             if (profileUpdateMsg != null) {
@@ -92,7 +92,7 @@
                 session.removeAttribute("profileUpdateError");
             }
         %>
-        <form class="profile-form" action="updateProfile.jsp" method="post" enctype="multipart/form-data">
+        <form class="profile-form" action="${pageContext.request.contextPath}/member/updateProfile" method="post" enctype="multipart/form-data">
             <img src="<%= (member != null && member.getProfileImgPath() != null) ? member.getProfileImgPath() : "images/default_profile.png" %>" class="profile-img" id="profilePreview">
             <input type="file" name="profileImg" accept="image/*" onchange="previewImg(event)">
             <input type="text" name="nickname" value="<%= (member != null && member.getNickname() != null) ? member.getNickname() : "" %>" placeholder="ニックネーム">

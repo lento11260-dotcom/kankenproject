@@ -219,7 +219,7 @@
                 </a>
             </nav>
             <div class="logout-section">
-                <a href="${path}/kanken.jsp" class="menu-item">
+                <a href="${path}/" class="menu-item">
                     <i class="fas fa-sign-out-alt"></i> サイトに戻る
                 </a>
             </div>

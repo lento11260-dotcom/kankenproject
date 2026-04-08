@@ -547,7 +547,7 @@ public class MemberDAO {
         PreparedStatement pstmt = null;
         ResultSet rs = null;
         MemberDTO member = null;
-        String sql = "SELECT user_id, name, email, reg_date, is_admin, is_active, last_login, profile_img_path, nickname, bio FROM users WHERE user_id = ?";
+        String sql = "SELECT user_id, name, email, reg_date, is_admin, is_active, profile_img_path, nickname, bio FROM users WHERE user_id = ?";
         try {
             conn = DBManager.getInstance().getConnection();
             pstmt = conn.prepareStatement(sql);
@@ -561,7 +561,6 @@ public class MemberDAO {
                 member.setRegdate(rs.getTimestamp("reg_date"));
                 member.setIsAdmin(rs.getString("is_admin"));
                 member.setIsActive(rs.getString("is_active"));
-                member.setLastLogin(rs.getTimestamp("last_login"));
                 member.setProfileImgPath(rs.getString("profile_img_path"));
                 member.setNickname(rs.getString("nickname"));
                 member.setBio(rs.getString("bio"));

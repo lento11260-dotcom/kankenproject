@@ -37,9 +37,10 @@ public class CommentDAO {
         PreparedStatement pstmt = null;
         ResultSet rs = null;
 
-        // parent_id도 함께 조회, 최신순 정렬
-        String sql = "SELECT COMMENT_ID, POST_ID, USER_ID, USER_NAME, CONTENT, REG_DATE, NVL(PARENT_ID, 0) AS PARENT_ID " +
-                     "FROM COMMENTS WHERE POST_ID = ? ORDER BY REG_DATE ASC, COMMENT_ID ASC";
+        // parent_id도 함께 조회, 최신순 정렬, 사용자 테이블 조인으로 프로필 이미지 가져오기
+        String sql = "SELECT c.COMMENT_ID, c.POST_ID, c.USER_ID, c.USER_NAME, c.CONTENT, c.REG_DATE, NVL(c.PARENT_ID, 0) AS PARENT_ID, u.PROFILE_IMG_PATH " +
+                     "FROM COMMENTS c LEFT JOIN USERS u ON c.USER_ID = u.USER_ID " +
+                     "WHERE c.POST_ID = ? ORDER BY c.REG_DATE ASC, c.COMMENT_ID ASC";
 
         try {
             if (DBManager.getInstance() == null) {
@@ -62,6 +63,7 @@ public class CommentDAO {
                     rs.getDate("REG_DATE"),
                     rs.getInt("PARENT_ID")
                 );
+                comment.setProfileImgPath(rs.getString("PROFILE_IMG_PATH"));
                 comments.add(comment);
             }
         } catch (Exception e) {

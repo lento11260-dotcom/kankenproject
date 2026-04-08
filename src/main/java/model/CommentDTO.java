@@ -14,6 +14,7 @@ public class CommentDTO {
     private String content;     // 댓글 내용 (CONTENT) - DB 컬럼명과 일치
     private Date regDate;       // 댓글 작성 일자 (REG_DATE)
     private int parentId; // 대댓글의 부모 댓글 ID (최상위 댓글은 0 또는 -1)
+    private String profileImgPath; // 댓글 작성자의 프로필 이미지 경로
 
     public CommentDTO() {}
 
@@ -46,6 +47,9 @@ public class CommentDTO {
 
     public int getParentId() { return parentId; }
     public void setParentId(int parentId) { this.parentId = parentId; }
+
+    public String getProfileImgPath() { return profileImgPath; }
+    public void setProfileImgPath(String profileImgPath) { this.profileImgPath = profileImgPath; }
 
     /**
      * 댓글 내용을 반환합니다. (DB 컬럼명 'content' 기준)
